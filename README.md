@@ -1,3 +1,14 @@
+# PiviManga
+
+Lector de manga personal para iOS/iPadOS. Proyecto independiente basado en el código de [Aidoku](https://github.com/Aidoku/Aidoku) (GPL-3.0), con cambios propios.
+
+- Compilación: GitHub Actions (`.github/workflows/nightly.yml`) genera un IPA sin firmar en cada push a `main`.
+- Instalación: AltStore / SideStore.
+
+---
+
+*README original de Aidoku:*
+
 # Aidoku
 
 A free and open source manga reading application for iOS, iPadOS, and macOS.
