@@ -240,11 +240,16 @@ private final class YearInReviewPageController: UIPageViewController {
         super.viewDidLayoutSubviews()
 
         let usesVerticalBar: Bool
+        // PiviManga: verticalBarEdge needs the iOS 27.1 SDK (Xcode 27); GitHub runners have Xcode 26.6
+#if PIVI_SDK27
         if #available(iOS 27.1, *) {
             usesVerticalBar = traitCollection.verticalBarEdge != .unspecified
         } else {
             usesVerticalBar = false
         }
+#else
+        usesVerticalBar = false
+#endif
         Task { @MainActor [weak self] in
             guard let self, !self.view.bounds.isEmpty else { return }
             var frame = CGRect(
