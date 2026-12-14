@@ -70,10 +70,17 @@ struct YearInReviewSharePage: View {
             .frame(maxWidth: 560)
             .disabled(images.isEmpty)
         }
-        .alert(NSLocalizedString("YEAR_IN_REVIEW_SHARE_ERROR"), item: $shareError) { _ in
+        // PiviManga: alert(item:) needs the iOS 27 SDK; use the isPresented variant
+        .alert(
+            NSLocalizedString("YEAR_IN_REVIEW_SHARE_ERROR"),
+            isPresented: Binding(
+                get: { shareError != nil },
+                set: { if !$0 { shareError = nil } }
+            )
+        ) {
             Button(NSLocalizedString("OK"), role: .cancel) {}
-        } message: { error in
-            Text(verbatim: error)
+        } message: {
+            Text(verbatim: shareError ?? "")
         }
         .task(id: summary.shareImagePaths) {
             guard images.isEmpty else { return }
