@@ -79,6 +79,14 @@ class TabBarController: UITabBarController {
         let searchViewController = NavigationController(rootViewController: searchController)
         searchNavigationController = searchViewController
 
+        // PiviManga: chapter updates get their own tab
+        let updatesPath = NavigationCoordinator(rootViewController: nil)
+        let updatesHostingController = UIHostingController(rootView: MangaUpdatesView()
+            .environmentObject(updatesPath))
+        updatesHostingController.navigationItem.title = NSLocalizedString("UPDATES")
+        updatesPath.rootViewController = updatesHostingController
+        let updatesViewController = NavigationController(rootViewController: updatesHostingController)
+
         let historyPath = NavigationCoordinator(rootViewController: nil)
         let historyHostingController = UIHostingController(rootView: HistoryView()
             .environmentObject(historyPath))
@@ -109,6 +117,7 @@ class TabBarController: UITabBarController {
 
         libraryViewController.navigationBar.prefersLargeTitles = true
         browseViewController.navigationBar.prefersLargeTitles = true
+        updatesViewController.navigationBar.prefersLargeTitles = true
         historyViewController.navigationBar.prefersLargeTitles = true
         searchViewController.navigationBar.prefersLargeTitles = true
 
@@ -126,8 +135,15 @@ class TabBarController: UITabBarController {
                     libraryViewController
                 },
                 UITab(
+                    title: NSLocalizedString("UPDATES"),
+                    image: UIImage(systemName: "bolt.fill"),
+                    identifier: "updates"
+                ) { _ in
+                    updatesViewController
+                },
+                UITab(
                     title: NSLocalizedString("BROWSE"),
-                    image: UIImage(systemName: "globe"),
+                    image: UIImage(systemName: "safari"),
                     identifier: "1"
                 ) { _ in
                     browseViewController
@@ -140,8 +156,8 @@ class TabBarController: UITabBarController {
                     historyViewController
                 },
                 UITab(
-                    title: NSLocalizedString("SETTINGS"),
-                    image: UIImage(systemName: "gear"),
+                    title: NSLocalizedString("MORE_TAB"),
+                    image: UIImage(systemName: "gearshape.fill"),
                     identifier: "3"
                 ) { _ in
                     settingsViewController
@@ -171,9 +187,11 @@ class TabBarController: UITabBarController {
                 tabBarSystemItem: .search,
                 tag: 3
             )
+            // PiviManga: before iOS 26, search keeps its tab and updates stay inside the library
+            // (a sixth tab would push items into the system "More" overflow)
             settingsViewController.tabBarItem = UITabBarItem(
-                title: NSLocalizedString("SETTINGS"),
-                image: UIImage(systemName: "gear"),
+                title: NSLocalizedString("MORE_TAB"),
+                image: UIImage(systemName: "gearshape.fill"),
                 tag: 4
             )
             viewControllers = [
@@ -345,7 +363,7 @@ extension TabBarController: UITabBarControllerDelegate {
     private func checkForSettingsPop() {
         let settingsIndex: Int
         if #available(iOS 26.0, *) {
-            settingsIndex = 3
+            settingsIndex = 4
         } else {
             settingsIndex = 4
         }

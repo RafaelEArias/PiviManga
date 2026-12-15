@@ -83,6 +83,13 @@ Los valores de "Estado actual" se extrajeron del código el 14 dic 2026; las dec
 | Estilos de botón de lista | `App/Common/SwiftUI/ButtonStyles` |
 | Barra de navegación | `App/Common/SwiftUI/Navbar`, `App/Navigation/PlatformNavigationStack` |
 
+## 7b. Navegación principal
+
+Barra inferior (iOS 26, vidrio): **Biblioteca** (`books.vertical.fill`) · **Actualizaciones**
+(`bolt.fill`) · **Explorar** (`safari`) · **Historial** (`clock.fill`) · **Más** (`gearshape.fill`),
+más la pestaña de búsqueda del sistema. Antes de iOS 26 Actualizaciones sigue dentro de Biblioteca
+(máximo 5 pestañas, sin desbordar al menú "Más" del sistema).
+
 ## 8. Accesibilidad (obligatorio)
 
 - Todo icono sin texto lleva `accessibilityLabel`.
@@ -101,6 +108,7 @@ Los valores de "Estado actual" se extrajeron del código el 14 dic 2026; las dec
 ## 10. Decisiones pendientes
 
 - [x] Color de acento: índigo por defecto, seleccionable por el usuario
+- [ ] Fase 2 de interfaz: modo negro puro, temas de color completos, selector de icono, personalizar pestañas
 - [ ] Icono de la app y logo (`PiviMangaLogo` todavía es el logo original)
 
 ## 11. Registro de decisiones
@@ -109,3 +117,4 @@ Los valores de "Estado actual" se extrajeron del código el 14 dic 2026; las dec
 |---|---|---|
 | 2026-12-14 | Guía creada a partir del código existente | Base común para todos los cambios de UI |
 | 2026-12-14 | Acento índigo por defecto + selector de 8 colores del sistema | Identidad propia sin perder la opción de personalizar |
+| 2026-12-14 | Pestañas Biblioteca · Actualizaciones · Explorar · Historial · Más | Adaptar la navegación a las capturas de referencia del usuario |

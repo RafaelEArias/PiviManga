@@ -553,7 +553,10 @@ extension LibraryViewController {
             if viewModel.isCategoryLocked() {
                 items.append(lockBarButton)
             }
-            items.append(mangaUpdatesButton)
+            // PiviManga: on iOS 26+ updates have their own tab
+            if #unavailable(iOS 26.0) {
+                items.append(mangaUpdatesButton)
+            }
             navigationItem.rightBarButtonItems = items
             navigationItem.leftBarButtonItem = nil
             Task { @MainActor in
