@@ -773,3 +773,11 @@
 "ACCENT_COLOR_PINK" = "Rosa";
 "ACCENT_COLOR_PURPLE" = "Morado";
 "MORE_TAB" = "Más";
+"DARK_THEME" = "Tema oscuro";
+"DARK_THEME_SYSTEM" = "Sistema";
+"DARK_THEME_BLACK" = "Negro puro";
+"DARK_THEME_SLATE" = "Pizarra";
+"DARK_THEME_MIDNIGHT" = "Medianoche";
+"TABS" = "Pestañas";
+"SHOW_UPDATES_TAB" = "Mostrar Actualizaciones";
+"SHOW_HISTORY_TAB" = "Mostrar Historial";

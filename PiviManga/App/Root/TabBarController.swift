@@ -18,6 +18,8 @@ class TabBarController: UITabBarController {
     private var previousSelectedIndex: Int?
 
     private weak var historyNavigationController: UINavigationController?
+    // PiviManga: tabs the user can show or hide (Settings > Appearance > Tabs)
+    private var optionalTabs: [(tab: AnyObject, key: SettingsKey<Bool>)] = []
     private weak var searchNavigationController: UINavigationController?
 
     private let searchController = SearchViewController()
@@ -167,7 +169,20 @@ class TabBarController: UITabBarController {
                 $0.allowsHiding = false
                 $0.preferredPlacement = .fixed
             }
+            optionalTabs = [
+                (tab: fixedTabs[1] as AnyObject, key: AppSettings.appearance.showUpdatesTab),
+                (tab: fixedTabs[3] as AnyObject, key: AppSettings.appearance.showHistoryTab)
+            ]
             tabs = fixedTabs + [searchTab]
+            applyTabVisibility()
+            for key in [AppSettings.appearance.showUpdatesTab, AppSettings.appearance.showHistoryTab] {
+                NotificationCenter.default.publisher(for: .init(key.key))
+                    .receive(on: DispatchQueue.main)
+                    .sink { [weak self] _ in
+                        self?.applyTabVisibility()
+                    }
+                    .store(in: &cancellables)
+            }
         } else {
             libraryViewController.tabBarItem = UITabBarItem(
                 title: NSLocalizedString("LIBRARY"),
@@ -360,13 +375,29 @@ extension TabBarController: UITabBarControllerDelegate {
         NotificationCenter.default.post(name: .historyTabReselected, object: nil)
     }
 
-    private func checkForSettingsPop() {
-        let settingsIndex: Int
-        if #available(iOS 26.0, *) {
-            settingsIndex = 4
-        } else {
-            settingsIndex = 4
+    @available(iOS 26.0, *)
+    private func applyTabVisibility() {
+        for (object, key) in optionalTabs {
+            guard let tab = object as? UITab else { continue }
+            let hidden = !key.get()
+            if hidden && selectedTab === tab {
+                selectedTab = tabs.first
+            }
+            tab.isHidden = hidden
         }
+    }
+
+    private func checkForSettingsPop() {
+        if #available(iOS 26.0, *) {
+            // identifier "3" is the More/settings tab; indices shift when tabs are hidden
+            let isSettings = selectedTab?.identifier == "3"
+            if isSettings && previousSelectedIndex == -3 {
+                settingsPath?.navigationController?.popToRootViewController(animated: true)
+            }
+            previousSelectedIndex = isSettings ? -3 : selectedIndex
+            return
+        }
+        let settingsIndex = 4
         if selectedIndex == previousSelectedIndex && previousSelectedIndex == settingsIndex {
             settingsPath?.navigationController?.popToRootViewController(animated: true)
         }

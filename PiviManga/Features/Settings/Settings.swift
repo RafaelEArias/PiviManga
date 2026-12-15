@@ -202,8 +202,31 @@ extension Settings {
                     values: AppAccentColor.allCases.map(\.rawValue),
                     titles: AppAccentColor.allCases.map(\.title)
                 ))
+            ),
+            .init(
+                key: AppSettings.appearance.darkTheme.key,
+                title: NSLocalizedString("DARK_THEME"),
+                value: .select(.init(
+                    values: AppDarkTheme.allCases.map(\.rawValue),
+                    titles: AppDarkTheme.allCases.map(\.title)
+                ))
             )
         ]))),
+        .init(
+            title: NSLocalizedString("TABS"),
+            value: .group(.init(items: [
+                .init(
+                    key: AppSettings.appearance.showUpdatesTab.key,
+                    title: NSLocalizedString("SHOW_UPDATES_TAB"),
+                    value: .toggle(.init())
+                ),
+                .init(
+                    key: AppSettings.appearance.showHistoryTab.key,
+                    title: NSLocalizedString("SHOW_HISTORY_TAB"),
+                    value: .toggle(.init())
+                )
+            ]))
+        ),
         .init(
             title: NSLocalizedString("LAYOUT"),
             value: .group(.init(items: [

@@ -209,6 +209,9 @@ extension SettingsView {
             case AppSettings.appearance.accentColor.key:
                 AppAccentColor.applyToAllWindows()
 
+            case AppSettings.appearance.darkTheme.key:
+                AppDarkTheme.refreshAllWindows()
+
             case "Logs.logServer":
                 Task {
                     let url = UserDefaults.standard.string(forKey: "Logs.logServer").flatMap(URL.init)

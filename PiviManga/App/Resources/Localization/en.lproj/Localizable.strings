@@ -927,3 +927,11 @@
 "ACCENT_COLOR_PINK" = "Pink";
 "ACCENT_COLOR_PURPLE" = "Purple";
 "MORE_TAB" = "More";
+"DARK_THEME" = "Dark Theme";
+"DARK_THEME_SYSTEM" = "System";
+"DARK_THEME_BLACK" = "Pure Black";
+"DARK_THEME_SLATE" = "Slate";
+"DARK_THEME_MIDNIGHT" = "Midnight";
+"TABS" = "Tabs";
+"SHOW_UPDATES_TAB" = "Show Updates Tab";
+"SHOW_HISTORY_TAB" = "Show History Tab";
