@@ -1,0 +1,78 @@
+name: Simulator screenshots
+
+# Manual only: builds PiviManga for the iOS simulator and captures each tab
+# in light/dark mode and every dark theme.
+on:
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode 26.6
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+          xcodebuild -version
+
+      - name: Pick and boot an iPhone simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          phones = [d for runtime, ds in devices.items() if "iOS" in runtime for d in ds if d["name"].startswith("iPhone")]
+          pro = [d for d in phones if "Pro" in d["name"] and "Max" not in d["name"]]
+          print((pro or phones)[-1]["udid"])
+          ')
+          xcrun simctl list devices | grep "$UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build for simulator
+        run: |
+          xcodebuild -scheme "PiviManga" -configuration Debug \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO build
+
+      - name: Capture screenshots
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          APP=$(find build/Build/Products -name "PiviManga.app" -maxdepth 2 | head -1)
+          BUNDLE=com.pivigames.PiviManga
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
+
+          shot() { # name mode theme tab
+            xcrun simctl ui "$UDID" appearance "$2"
+            xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+            xcrun simctl launch "$UDID" "$BUNDLE" \
+              -Appearance.darkTheme "$3" -PiviInitialTab "$4" > /dev/null
+            sleep 8
+            xcrun simctl io "$UDID" screenshot "shots/$1.png"
+            echo "captured $1"
+          }
+
+          # first launch (onboarding/alerts, if any)
+          shot 00-first-launch dark system library
+          for tab in library updates browse history more; do
+            shot "dark-system-$tab" dark system "$tab"
+          done
+          for tab in library more; do
+            shot "light-$tab" light system "$tab"
+            shot "dark-black-$tab" dark black "$tab"
+            shot "dark-slate-$tab" dark slate "$tab"
+            shot "dark-midnight-$tab" dark midnight "$tab"
+          done
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/*.png
+          if-no-files-found: error

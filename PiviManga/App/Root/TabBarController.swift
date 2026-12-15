@@ -175,6 +175,13 @@ class TabBarController: UITabBarController {
             ]
             tabs = fixedTabs + [searchTab]
             applyTabVisibility()
+            // Screenshot workflow: launch with `-PiviInitialTab updates|browse|history|more`
+            let initialTab = ["updates": "updates", "browse": "1", "history": "2", "more": "3"][
+                UserDefaults.standard.string(forKey: "PiviInitialTab") ?? ""
+            ]
+            if let initialTab, let tab = fixedTabs.first(where: { $0.identifier == initialTab }) {
+                selectedTab = tab
+            }
             for key in [AppSettings.appearance.showUpdatesTab, AppSettings.appearance.showHistoryTab] {
                 NotificationCenter.default.publisher(for: .init(key.key))
                     .receive(on: DispatchQueue.main)
