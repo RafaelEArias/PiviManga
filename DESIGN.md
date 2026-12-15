@@ -33,8 +33,12 @@ Los valores de "Estado actual" se extrajeron del código el 14 dic 2026; las dec
 - **Colores semánticos del sistema siempre**: `.label`, `.secondaryLabel`, `.tertiaryLabel`,
   `.systemBackground`, `.secondarySystemBackground`, `.separator`… Así el modo claro/oscuro y el
   contraste aumentado funcionan solos. **Prohibido** escribir colores RGB/hex en vistas.
-- **Acento**: un único color, definido en `Assets.xcassets/AccentColor`. Estado actual:
-  `systemPink` (heredado). Se usa vía `.tint` / `.accentColor`; nunca repetir el valor a mano.
+- **Acento**: lo elige el usuario en *Ajustes → Apariencia → Color de acento*
+  (`AppAccentColor`: índigo, azul, verde azulado, menta, verde, naranja, rosa, morado).
+  Por defecto **índigo** (`systemIndigo`). Se aplica como `tintColor` de la ventana y lo heredan
+  las vistas SwiftUI. En código: `.tint` / `Color.accentColor` / `AppAccentColor.current.uiColor`;
+  **nunca** un color de acento fijo. El asset `AccentColor` queda en índigo como respaldo.
+  Rojo excluido: es el color de las acciones destructivas.
 - Destructivo: `.systemRed`. Aviso: `.systemYellow`. Iconos neutros: `.secondaryLabel`.
 - Texto sobre portadas: blanco sobre degradado oscuro inferior, nunca sobre la imagen sin más.
 
@@ -96,7 +100,7 @@ Los valores de "Estado actual" se extrajeron del código el 14 dic 2026; las dec
 
 ## 10. Decisiones pendientes
 
-- [ ] Color de acento propio de PiviManga (hoy `systemPink` heredado)
+- [x] Color de acento: índigo por defecto, seleccionable por el usuario
 - [ ] Icono de la app y logo (`PiviMangaLogo` todavía es el logo original)
 
 ## 11. Registro de decisiones
@@ -104,3 +108,4 @@ Los valores de "Estado actual" se extrajeron del código el 14 dic 2026; las dec
 | Fecha | Decisión | Motivo |
 |---|---|---|
 | 2026-12-14 | Guía creada a partir del código existente | Base común para todos los cambios de UI |
+| 2026-12-14 | Acento índigo por defecto + selector de 8 colores del sistema | Identidad propia sin perder la opción de personalizar |

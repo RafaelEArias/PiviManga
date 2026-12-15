@@ -915,3 +915,14 @@
 "HOURS_TOTAL" = "hours total";
 "MINUTES_PER_DAY" = "minutes per day";
 "PERFECT" = "Perfect";
+
+/* PiviManga: accent color */
+"ACCENT_COLOR" = "Accent Color";
+"ACCENT_COLOR_INDIGO" = "Indigo";
+"ACCENT_COLOR_BLUE" = "Blue";
+"ACCENT_COLOR_TEAL" = "Teal";
+"ACCENT_COLOR_MINT" = "Mint";
+"ACCENT_COLOR_GREEN" = "Green";
+"ACCENT_COLOR_ORANGE" = "Orange";
+"ACCENT_COLOR_PINK" = "Pink";
+"ACCENT_COLOR_PURPLE" = "Purple";

@@ -114,7 +114,7 @@ private struct YearInReviewRecapTemplate {
     private let background = UIColor(white: 0.1, alpha: 1)
     private let secondary = UIColor(white: 0.7, alpha: 1)
 
-    private let accent = (UIColor(named: "AccentColor") ?? .systemPink)
+    private let accent = AppAccentColor.current.uiColor
         .resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))
 
     func render(content: UIView) -> UIImage {

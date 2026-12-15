@@ -194,6 +194,14 @@ extension Settings {
                 key: AppSettings.appearance.useSystemAppearance.key,
                 title: NSLocalizedString("USE_SYSTEM_APPEARANCE"),
                 value: .toggle(.init())
+            ),
+            .init(
+                key: AppSettings.appearance.accentColor.key,
+                title: NSLocalizedString("ACCENT_COLOR"),
+                value: .select(.init(
+                    values: AppAccentColor.allCases.map(\.rawValue),
+                    titles: AppAccentColor.allCases.map(\.title)
+                ))
             )
         ]))),
         .init(

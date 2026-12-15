@@ -206,6 +206,9 @@ extension SettingsView {
                     UIApplication.shared.firstKeyWindow?.overrideUserInterfaceStyle = .unspecified
                 }
 
+            case AppSettings.appearance.accentColor.key:
+                AppAccentColor.applyToAllWindows()
+
             case "Logs.logServer":
                 Task {
                     let url = UserDefaults.standard.string(forKey: "Logs.logServer").flatMap(URL.init)

@@ -761,3 +761,14 @@
 "ABOUT_DICTIONARIES" = "Sobre los Diccionarios";
 "LIBRARY_REFRESH_INTERRUPTED" = "Actualización de Biblioteca Interrumpida";
 "LIBRARY_REFRESH_INTERRUPTED_TEXT" = "La ultima actualización de Biblioteca fue interrumpida antes de completarse. Te gustaría reanudar el proceso?";
+
+/* PiviManga: accent color */
+"ACCENT_COLOR" = "Color de acento";
+"ACCENT_COLOR_INDIGO" = "Índigo";
+"ACCENT_COLOR_BLUE" = "Azul";
+"ACCENT_COLOR_TEAL" = "Verde azulado";
+"ACCENT_COLOR_MINT" = "Menta";
+"ACCENT_COLOR_GREEN" = "Verde";
+"ACCENT_COLOR_ORANGE" = "Naranja";
+"ACCENT_COLOR_PINK" = "Rosa";
+"ACCENT_COLOR_PURPLE" = "Morado";
