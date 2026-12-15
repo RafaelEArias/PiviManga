@@ -27,12 +27,12 @@ jobs:
         run: echo "sha_short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Build
-        run: xcodebuild -scheme "Aidoku" -configuration Release -destination "generic/platform=iOS" archive -archivePath build/Aidoku.xcarchive -skipPackagePluginValidation -skipMacroValidation CODE_SIGN_IDENTITY= CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+        run: xcodebuild -scheme "PiviManga" -configuration Release -destination "generic/platform=iOS" archive -archivePath build/PiviManga.xcarchive -skipPackagePluginValidation -skipMacroValidation CODE_SIGN_IDENTITY= CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
 
       - name: Package ipa
         run: |
           mkdir Payload
-          cp -r build/Aidoku.xcarchive/Products/Applications/Aidoku.app Payload
+          cp -r build/PiviManga.xcarchive/Products/Applications/PiviManga.app Payload
           zip -r PiviManga-${{ steps.commitinfo.outputs.sha_short }}.ipa Payload
 
       - name: Upload artifacts
