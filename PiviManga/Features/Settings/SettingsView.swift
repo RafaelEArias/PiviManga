@@ -349,6 +349,8 @@ extension SettingsView {
             CategoriesView(categories: $categoriesOnly)
         } else if key == "Library.filterGroups" {
             FilterGroupsView()
+        } else if key == AppSettings.appearance.appIcon.key {
+            AppIconPickerView()
         } else if key == "Reader.tapZones" {
             TapZonesSelectView()
         } else if key == "Reader.upscalingModels" {

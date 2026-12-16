@@ -14,6 +14,7 @@ struct AppearanceSettings: Sendable {
             appearance,
             accentColor,
             darkTheme,
+            appIcon,
             showUpdatesTab,
             showHistoryTab,
             layout,
@@ -26,6 +27,7 @@ struct AppearanceSettings: Sendable {
     let appearance = SettingsKey<Int>("General.appearance", default: 0)
     let accentColor = SettingsKey<String>("Appearance.accentColor", default: AppAccentColor.default.rawValue)
     let darkTheme = SettingsKey<String>("Appearance.darkTheme", default: AppDarkTheme.default.rawValue)
+    let appIcon = SettingsKey<String>("Appearance.appIcon", default: AppIconChoice.default.rawValue)
     let showUpdatesTab = SettingsKey<Bool>("Appearance.showUpdatesTab", default: true)
     let showHistoryTab = SettingsKey<Bool>("Appearance.showHistoryTab", default: true)
 

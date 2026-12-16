@@ -210,6 +210,14 @@ extension Settings {
                     values: AppDarkTheme.allCases.map(\.rawValue),
                     titles: AppDarkTheme.allCases.map(\.title)
                 ))
+            ),
+            .init(
+                key: AppSettings.appearance.appIcon.key,
+                title: NSLocalizedString("APP_ICON"),
+                value: .select(.init(
+                    values: AppIconChoice.allCases.map(\.rawValue),
+                    titles: AppIconChoice.allCases.map(\.title)
+                ))
             )
         ]))),
         .init(

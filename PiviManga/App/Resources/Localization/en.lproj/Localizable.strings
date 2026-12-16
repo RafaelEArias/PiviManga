@@ -935,3 +935,16 @@
 "TABS" = "Tabs";
 "SHOW_UPDATES_TAB" = "Show Updates Tab";
 "SHOW_HISTORY_TAB" = "Show History Tab";
+
+/* PiviManga: app icon */
+"APP_ICON" = "App Icon";
+"APP_ICON_INDIGO" = "Indigo";
+"APP_ICON_MIDNIGHT" = "Midnight";
+"APP_ICON_LIGHT" = "Light";
+"APP_ICON_SUNSET" = "Sunset";
+"APP_ICON_PINK" = "Pink";
+"APP_ICON_MINT" = "Mint";
+"APP_ICON_BLUE" = "Blue";
+"APP_ICON_PURPLE" = "Purple";
+"APP_ICON_INK" = "Ink";
+"APP_ICON_GOLD" = "Gold";

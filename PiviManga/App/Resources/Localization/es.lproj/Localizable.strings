@@ -781,3 +781,16 @@
 "TABS" = "Pestañas";
 "SHOW_UPDATES_TAB" = "Mostrar Actualizaciones";
 "SHOW_HISTORY_TAB" = "Mostrar Historial";
+
+/* PiviManga: app icon */
+"APP_ICON" = "Icono de la app";
+"APP_ICON_INDIGO" = "Índigo";
+"APP_ICON_MIDNIGHT" = "Medianoche";
+"APP_ICON_LIGHT" = "Claro";
+"APP_ICON_SUNSET" = "Atardecer";
+"APP_ICON_PINK" = "Rosa";
+"APP_ICON_MINT" = "Menta";
+"APP_ICON_BLUE" = "Azul";
+"APP_ICON_PURPLE" = "Morado";
+"APP_ICON_INK" = "Tinta";
+"APP_ICON_GOLD" = "Oro";
