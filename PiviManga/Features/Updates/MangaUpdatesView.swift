@@ -26,6 +26,9 @@ struct MangaUpdatesView: View {
         var viewed: Bool
     }
 
+    /// Large title when shown as a root tab; inline when pushed from the library.
+    var largeTitle = false
+
     private let limit = 25
 
     @State private var entries: [UpdateSection] = []
@@ -69,8 +72,8 @@ struct MangaUpdatesView: View {
                 }
             }
         }
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationTitle(NSLocalizedString("MANGA_UPDATES"))
+        .navigationBarTitleDisplayMode(largeTitle ? .large : .inline)
+        .navigationTitle(NSLocalizedString(largeTitle ? "UPDATES" : "MANGA_UPDATES"))
         .onReceive(NotificationCenter.default.publisher(for: .mangaUpdatesViewed)) { notification in
             guard let objects = notification.object as? [MangaUpdateItem] else { return }
 

@@ -20,6 +20,10 @@ class TabBarController: UITabBarController {
     private weak var historyNavigationController: UINavigationController?
     // PiviManga: tabs the user can show or hide (Settings > Appearance > Tabs)
     private var optionalTabs: [(tab: AnyObject, key: SettingsKey<Bool>)] = []
+    // the iPhone tab bar fits five items; with five visible tabs the system search tab
+    // would push "More" into an overflow list, so it is hidden (search moves to Browse)
+    private var systemSearchTab: AnyObject?
+    private var regularTabs: [AnyObject] = []
     private weak var searchNavigationController: UINavigationController?
 
     private let searchController = SearchViewController()
@@ -83,7 +87,7 @@ class TabBarController: UITabBarController {
 
         // PiviManga: chapter updates get their own tab
         let updatesPath = NavigationCoordinator(rootViewController: nil)
-        let updatesHostingController = UIHostingController(rootView: MangaUpdatesView()
+        let updatesHostingController = UIHostingController(rootView: MangaUpdatesView(largeTitle: true)
             .environmentObject(updatesPath))
         updatesHostingController.navigationItem.title = NSLocalizedString("UPDATES")
         updatesPath.rootViewController = updatesHostingController
@@ -173,6 +177,8 @@ class TabBarController: UITabBarController {
                 (tab: fixedTabs[1] as AnyObject, key: AppSettings.appearance.showUpdatesTab),
                 (tab: fixedTabs[3] as AnyObject, key: AppSettings.appearance.showHistoryTab)
             ]
+            systemSearchTab = searchTab
+            regularTabs = fixedTabs
             tabs = fixedTabs + [searchTab]
             applyTabVisibility()
             // Screenshot workflow: launch with `-PiviInitialTab updates|browse|history|more`
@@ -391,6 +397,14 @@ extension TabBarController: UITabBarControllerDelegate {
                 selectedTab = tabs.first
             }
             tab.isHidden = hidden
+        }
+        if let searchTab = systemSearchTab as? UITab {
+            let visibleCount = regularTabs.compactMap { $0 as? UITab }.filter { !$0.isHidden }.count
+            let hideSearch = UIDevice.current.userInterfaceIdiom == .phone && visibleCount >= 5
+            if hideSearch && selectedTab === searchTab {
+                selectedTab = tabs.first
+            }
+            searchTab.isHidden = hideSearch
         }
     }
 

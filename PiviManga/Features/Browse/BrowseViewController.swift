@@ -254,6 +254,10 @@ extension BrowseViewController {
         present(safariViewController, animated: true)
     }
 
+    @objc func openGlobalSearch() {
+        navigationController?.pushViewController(SearchViewController(), animated: true)
+    }
+
     @objc func openMigrateSourcePage() {
         let viewController = SwiftUINavigationViewController(rootView: MigrateSourcesView())
         if #available(iOS 26.0, *) {
@@ -671,10 +675,27 @@ extension BrowseViewController {
                 migrateSourcesBarButton.sharesBackground = false
             }
 
-            navigationItem.rightBarButtonItems = [
-                addSourceBarButton,
-                migrateSourcesBarButton
-            ]
+            if #available(iOS 26.0, *), UIDevice.current.userInterfaceIdiom == .phone {
+                // PiviManga: global search lives here when the tab bar is full
+                let globalSearchBarButton = UIBarButtonItem(
+                    image: UIImage(systemName: "magnifyingglass"),
+                    style: .plain,
+                    target: self,
+                    action: #selector(openGlobalSearch)
+                )
+                globalSearchBarButton.title = NSLocalizedString("SEARCH")
+                globalSearchBarButton.sharesBackground = false
+                navigationItem.rightBarButtonItems = [
+                    addSourceBarButton,
+                    globalSearchBarButton,
+                    migrateSourcesBarButton
+                ]
+            } else {
+                navigationItem.rightBarButtonItems = [
+                    addSourceBarButton,
+                    migrateSourcesBarButton
+                ]
+            }
         }
     }
 

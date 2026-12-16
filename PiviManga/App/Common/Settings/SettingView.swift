@@ -204,6 +204,7 @@ struct SettingView: View {
 
     var body: some View {
         content
+            .themedListRowBackground(enabled: !isGroup)
             .id(setting.type.requiresKey ? key(setting.key) : String(setting.hashValue))
             .onReceive(userDefaultsObserver.$observedValues) { _ in
                 // skip the initial value load
@@ -221,6 +222,11 @@ struct SettingView: View {
                     self.requiresFalse = Self.parseRequires(value: requiresFalse, namespace: namespace).result
                 }
             }
+    }
+
+    private var isGroup: Bool {
+        if case .group = setting.value { return true }
+        return false
     }
 
     @ViewBuilder

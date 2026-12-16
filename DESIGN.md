@@ -93,7 +93,9 @@ Los valores de "Estado actual" se extrajeron del código el 14 dic 2026; las dec
 Barra inferior (iOS 26, vidrio): **Biblioteca** (`books.vertical.fill`) · **Actualizaciones**
 (`bolt.fill`) · **Explorar** (`safari`) · **Historial** (`clock.fill`) · **Más** (`gearshape.fill`),
 más la pestaña de búsqueda del sistema. Actualizaciones e Historial se pueden ocultar en
-*Ajustes → Apariencia → Pestañas*. Antes de iOS 26 Actualizaciones sigue dentro de Biblioteca
+*Ajustes → Apariencia → Pestañas*. En iPhone la barra admite 5 elementos: con las 5 pestañas
+visibles la pestaña de búsqueda se oculta y la búsqueda global pasa a un botón 🔍 en Explorar
+(si no, el sistema mete "Más" en una lista de desbordamiento con botón atrás). Antes de iOS 26 Actualizaciones sigue dentro de Biblioteca
 (máximo 5 pestañas, sin desbordar al menú "Más" del sistema).
 
 ## 8. Accesibilidad (obligatorio)
@@ -126,3 +128,4 @@ más la pestaña de búsqueda del sistema. Actualizaciones e Historial se pueden
 | 2026-12-14 | Acento índigo por defecto + selector de 8 colores del sistema | Identidad propia sin perder la opción de personalizar |
 | 2026-12-14 | Pestañas Biblioteca · Actualizaciones · Explorar · Historial · Más | Adaptar la navegación a las capturas de referencia del usuario |
 | 2026-12-14 | Tema oscuro con 4 fondos y pestañas opcionales | Fase 2 de la adaptación a las capturas de referencia |
+| 2026-12-15 | Búsqueda global en Explorar cuando la barra está llena; título grande en Actualizaciones; filas de listas SwiftUI con `.themedListRowBackground()` | Fallos vistos en las capturas del simulador |
