@@ -401,10 +401,19 @@ extension TabBarController: UITabBarControllerDelegate {
         if let searchTab = systemSearchTab as? UITab {
             let visibleCount = regularTabs.compactMap { $0 as? UITab }.filter { !$0.isHidden }.count
             let hideSearch = UIDevice.current.userInterfaceIdiom == .phone && visibleCount >= 5
-            if hideSearch && selectedTab === searchTab {
-                selectedTab = tabs.first
+            // a hidden tab still counts toward the five-item limit, so hidden tabs (and the
+            // search tab when the bar is full) are left out of the tab list entirely
+            let visibleTabs = regularTabs.compactMap { $0 as? UITab }.filter { !$0.isHidden }
+            let wanted = visibleTabs + (hideSearch ? [] : [searchTab])
+            if tabs.map(ObjectIdentifier.init) != wanted.map(ObjectIdentifier.init) {
+                let selected = selectedTab
+                tabs = wanted
+                if let selected, wanted.contains(where: { $0 === selected }) {
+                    selectedTab = selected
+                } else {
+                    selectedTab = wanted.first
+                }
             }
-            searchTab.isHidden = hideSearch
         }
     }
 
