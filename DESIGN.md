@@ -118,7 +118,7 @@ visibles la pestaña de búsqueda se oculta y la búsqueda global pasa a un bot�
 - [x] Color de acento: índigo por defecto, seleccionable por el usuario
 - [x] Fase 2 de interfaz: tema oscuro (negro puro, pizarra, medianoche) y mostrar/ocultar pestañas
 - [ ] Selector de icono (cuando exista el icono propio) y reordenar pestañas
-- [ ] Icono de la app y logo (`PiviMangaLogo` todavía es el logo original)
+- [x] Icono de la app y logo: libro abierto pasando página con la P (variante A5), fondo índigo
 
 ## 11. Registro de decisiones
 
@@ -129,3 +129,4 @@ visibles la pestaña de búsqueda se oculta y la búsqueda global pasa a un bot�
 | 2026-12-14 | Pestañas Biblioteca · Actualizaciones · Explorar · Historial · Más | Adaptar la navegación a las capturas de referencia del usuario |
 | 2026-12-14 | Tema oscuro con 4 fondos y pestañas opcionales | Fase 2 de la adaptación a las capturas de referencia |
 | 2026-12-15 | Búsqueda global en Explorar cuando la barra está llena; título grande en Actualizaciones; filas de listas SwiftUI con `.themedListRowBackground()` | Fallos vistos en las capturas del simulador |
+| 2026-12-15 | Icono A5: libro abierto con la P y página al aire sobre índigo #5856D6; `AppIcon.icon` (iOS 26, vidrio) + PNG para iOS < 26 + `PiviMangaLogo` | Elegido por el usuario entre 6 variantes del concepto "Libro P" |
