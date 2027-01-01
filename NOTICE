@@ -9,8 +9,3 @@ include renaming, build changes and further changes recorded in the git history.
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
 Foundation, version 3. It is distributed WITHOUT ANY WARRANTY. See LICENSE.
-
-The optional image upscaling models are not part of this program. They are Core ML
-conversions of MangaJaNai V1 (https://github.com/the-database/MangaJaNai) by
-the-database, licensed under CC BY-NC 4.0 (noncommercial use, with attribution).
-See models/README.md.

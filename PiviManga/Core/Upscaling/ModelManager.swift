@@ -43,10 +43,7 @@ struct ModelInfo: Codable {
 actor ModelManager {
     static let shared = ModelManager()
 
-    // PiviManga: own model list (see models/README.md); files are hosted in the repo's releases
-    static private let modelListUrl = URL(
-        string: "https://raw.githubusercontent.com/RafaelEArias/PiviManga/main/models/models.json"
-    )!
+    static private let modelListUrl = URL(string: "http://upscale.aidoku.app/models.json")!
     static private let supportedModelTypes: Set<String> = ["multiarray", "image"]
 
     private var imageModelCache: [String: ImageProcessingModel] = [:]
