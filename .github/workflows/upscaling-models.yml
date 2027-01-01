@@ -43,13 +43,14 @@ jobs:
           unzip -j MangaJaNai_V1_ModelsOnly.zip "*${{ matrix.source }}.pth"
 
       - name: Convert
-        run: python Tools/upscaling/convert_mangajanai.py "${{ matrix.source }}.pth" "$NAME"
+        run: |
+          python Tools/upscaling/check_samples.py make
+          python Tools/upscaling/convert_mangajanai.py "${{ matrix.source }}.pth" "$NAME" page.png
 
       - name: Check with the app's upscaling code
         run: |
           swiftc -O -parse-as-library -swift-version 5 -o harness Tools/upscaling/harness.swift \
             PiviManga/Core/Upscaling/MultiArrayModel.swift PiviManga/Core/Upscaling/ImageProcessingModel.swift
-          python Tools/upscaling/check_samples.py make
           ./harness "$NAME" page.png page-fast.png fast
           ./harness "$NAME" page.png page-best.png best
           ./harness "$NAME" color.png color-best.png best

@@ -1,9 +1,11 @@
 """Convert a MangaJaNai V1 2x model (ESRGAN, pixel-unshuffle) to Core ML.
 
-Usage: convert_mangajanai.py <model.pth> <output.mlpackage>
+Usage: convert_mangajanai.py <model.pth> <output.mlpackage> <page.png>
 
 Input and output are RGB float arrays in [0, 1], as MultiArrayModel.swift expects.
-Needs macOS for the final check (Core ML prediction compared with PyTorch).
+Needs macOS for the final checks: the graph must match PyTorch exactly at full precision,
+and the published 16-bit model must stay close on page content. (Blurry noise is no use as
+a sample: there even the original model changes completely with a 0.001 input change.)
 """
 import sys
 
@@ -11,6 +13,7 @@ import coremltools as ct
 import numpy as np
 import torch
 import torch.nn.functional as F
+from PIL import Image
 from torch import nn
 
 BLOCK = 256
@@ -68,41 +71,54 @@ class ESRGAN2x(nn.Module):
         return self.model(x).clamp(0, 1)
 
 
-def main(source, destination):
-    state = torch.load(source, map_location="cpu", weights_only=True)
-    net = ESRGAN2x()
-    net.load_state_dict({k: v.float() for k, v in state.items()}, strict=True)
-    net.eval()
-
-    torch.manual_seed(0)
-    sample = F.interpolate(torch.rand(1, 1, 32, 32), size=(BLOCK, BLOCK), mode="bicubic").clamp(0, 1)
-    sample = sample.repeat(1, 3, 1, 1)
-    probe = torch.rand(1, 3, BLOCK, BLOCK)
-    manual = probe.reshape(3, 128, 2, 128, 2).permute(0, 2, 4, 1, 3).reshape(1, 12, 128, 128)
-    assert torch.equal(manual, F.pixel_unshuffle(probe, 2))
-
-    with torch.no_grad():
-        expected = net(sample).numpy()
-        traced = torch.jit.trace(net, sample)
-
-    model = ct.convert(
+def convert(traced, precision):
+    return ct.convert(
         traced,
         inputs=[ct.TensorType(name="input", shape=(1, 3, BLOCK, BLOCK), dtype=np.float32)],
         outputs=[ct.TensorType(name="output", dtype=np.float32)],
         convert_to="mlprogram",
         minimum_deployment_target=ct.target.iOS15,
-        compute_precision=ct.precision.FLOAT16,
+        compute_precision=precision,
     )
+
+
+def check(path, samples, expected, mean_limit, p99_limit):
+    model = ct.models.MLModel(path, compute_units=ct.ComputeUnit.CPU_ONLY)
+    for name, sample in samples.items():
+        got = model.predict({"input": sample.numpy()})["output"]
+        assert got.shape == (1, 3, BLOCK * 2, BLOCK * 2), got.shape
+        diff = np.abs(got - expected[name])
+        p99 = np.quantile(diff, 0.99)
+        print(f"{path} {name}: mean diff {diff.mean():.5f}, p99 {p99:.4f}, max {diff.max():.4f}")
+        assert diff.mean() < mean_limit and p99 < p99_limit, "Core ML output differs from PyTorch"
+
+
+def main(source, destination, page_path):
+    state = torch.load(source, map_location="cpu", weights_only=True)
+    net = ESRGAN2x()
+    net.load_state_dict({k: v.float() for k, v in state.items()}, strict=True)
+    net.eval()
+
+    page = np.asarray(Image.open(page_path).convert("RGB")).copy()
+    page = torch.from_numpy(page).permute(2, 0, 1)[None].float() / 255
+    samples = {"halftone": page[..., 300:556, 40:296], "text": page[..., 90:346, 320:576]}
+    probe = torch.rand(1, 3, BLOCK, BLOCK)
+    manual = probe.reshape(3, 128, 2, 128, 2).permute(0, 2, 4, 1, 3).reshape(1, 12, 128, 128)
+    assert torch.equal(manual, F.pixel_unshuffle(probe, 2))
+
+    with torch.no_grad():
+        expected = {name: net(sample).numpy() for name, sample in samples.items()}
+        traced = torch.jit.trace(net, samples["text"])
+
+    convert(traced, ct.precision.FLOAT32).save("full.mlpackage")
+    check("full.mlpackage", samples, expected, 0.0001, 0.001)
+
+    model = convert(traced, ct.precision.FLOAT16)
     model.author = "the-database (MangaJaNai); Core ML conversion by PiviManga"
     model.license = "CC BY-NC 4.0 - https://github.com/the-database/MangaJaNai"
     model.save(destination)
 
-    checked = ct.models.MLModel(destination, compute_units=ct.ComputeUnit.CPU_ONLY)
-    got = checked.predict({"input": sample.numpy()})["output"]
-    assert got.shape == (1, 3, BLOCK * 2, BLOCK * 2), got.shape
-    diff = np.abs(got - expected)
-    print(f"mean diff {diff.mean():.5f}, max diff {diff.max():.5f}")
-    assert diff.mean() < 0.005, "Core ML output differs from PyTorch"
+    check(destination, samples, expected, 0.005, 0.03)
 
 
 if __name__ == "__main__":
