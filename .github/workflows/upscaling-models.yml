@@ -1,0 +1,68 @@
+name: Convert MangaJaNai models
+
+# Manual only: converts the MangaJaNai V1 2x models to Core ML and checks them with the
+# app's own upscaling code. The zips are uploaded as artifacts, then published in a release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  convert:
+    runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { height: 1200, source: 2x_MangaJaNai_1200p_V1_ESRGAN_70k }
+          - { height: 1300, source: 2x_MangaJaNai_1300p_V1_ESRGAN_75k }
+          - { height: 1400, source: 2x_MangaJaNai_1400p_V1_ESRGAN_70k }
+          - { height: 1500, source: 2x_MangaJaNai_1500p_V1_ESRGAN_90k }
+          - { height: 1600, source: 2x_MangaJaNai_1600p_V1_ESRGAN_90k }
+          - { height: 1920, source: 2x_MangaJaNai_1920p_V1_ESRGAN_70k }
+          - { height: 2048, source: 2x_MangaJaNai_2048p_V1_ESRGAN_95k }
+    env:
+      NAME: MangaJaNai_2x_${{ matrix.height }}p.mlpackage
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install "torch==2.7.0" "coremltools==9.0" "numpy<2.4" pillow
+
+      - name: Download original model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download 1.0.0 -R the-database/MangaJaNai -p MangaJaNai_V1_ModelsOnly.zip
+          unzip -j MangaJaNai_V1_ModelsOnly.zip "*${{ matrix.source }}.pth"
+
+      - name: Convert
+        run: python Tools/upscaling/convert_mangajanai.py "${{ matrix.source }}.pth" "$NAME"
+
+      - name: Check with the app's upscaling code
+        run: |
+          swiftc -O -parse-as-library -swift-version 5 -o harness Tools/upscaling/harness.swift \
+            PiviManga/Core/Upscaling/MultiArrayModel.swift PiviManga/Core/Upscaling/ImageProcessingModel.swift
+          python Tools/upscaling/check_samples.py make
+          ./harness "$NAME" page.png page-fast.png fast
+          ./harness "$NAME" page.png page-best.png best
+          ./harness "$NAME" color.png color-best.png best
+          python Tools/upscaling/check_samples.py check
+
+      - name: Package
+        run: |
+          mkdir out
+          (cd "$NAME" && zip -qr "../out/$NAME.zip" .)
+          cp comparison.png "out/comparison-${{ matrix.height }}.png"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-${{ matrix.height }}
+          path: out/*
+          if-no-files-found: error

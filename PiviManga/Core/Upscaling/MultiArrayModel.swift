@@ -24,6 +24,7 @@ class MultiArrayModel: ImageProcessingModel {
     private let scale: Int
     private let tileOverlap: Int
     private let preserveGrayscale: Bool
+    private let grayscaleOnly: Bool
 
     private var configuredTileOverlap: Int {
         AppSettings.reader.upscaleQuality.get() == .best ? tileOverlap : 0
@@ -37,6 +38,7 @@ class MultiArrayModel: ImageProcessingModel {
         self.shrinkSize = (config["shrinkSize"] as? Int) ?? 0
         self.scale = (config["scale"] as? Int) ?? 2
         self.preserveGrayscale = (config["preserveGrayscale"] as? Bool) ?? true
+        self.grayscaleOnly = (config["grayscaleOnly"] as? Bool) ?? false
         let tileOverlap = (config["tileOverlap"] as? Int) ?? 0
         // prevent more than two tiles from overlapping at once
         self.tileOverlap = min(max(0, tileOverlap), max(0, self.blockSize / 2))
@@ -50,6 +52,11 @@ class MultiArrayModel: ImageProcessingModel {
 
 extension MultiArrayModel {
     func process(_ image: CGImage) async -> CGImage? {
+        // models trained on black and white pages would ruin covers and color pages
+        if grayscaleOnly && image.isColorPage {
+            return image
+        }
+
         let overlap = configuredTileOverlap
         if overlap > 0 && shrinkSize == 0 {
             return await processOverlapping(image, overlap: overlap)
@@ -516,6 +523,34 @@ private extension MLModel {
 }
 
 private extension CGImage {
+    // whether a noticeable part of the image is in color, checked on a small thumbnail
+    // so that compression noise in black and white pages is averaged out
+    var isColorPage: Bool {
+        let side = 64
+        var pixels = [UInt8](repeating: 0, count: side * side * 4)
+        let drawn = pixels.withUnsafeMutableBytes { buffer -> Bool in
+            guard let context = CGContext(
+                data: buffer.baseAddress,
+                width: side,
+                height: side,
+                bitsPerComponent: 8,
+                bytesPerRow: side * 4,
+                space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            ) else { return false }
+            context.interpolationQuality = .medium
+            context.draw(self, in: CGRect(x: 0, y: 0, width: side, height: side))
+            return true
+        }
+        guard drawn else { return false }
+
+        let colored = stride(from: 0, to: pixels.count, by: 4).filter { offset in
+            let rgb = pixels[offset..<(offset + 3)]
+            return Int(rgb.max() ?? 0) - Int(rgb.min() ?? 0) > 24
+        }.count
+        return colored * 50 > side * side // more than 2%
+    }
+
     // expands image by shrinkSize and optionally returns a grayscale mask
     func expand(shrinkSize: Int, preserveGrayscale: Bool) -> (pixels: [Float], grayscaleMask: [UInt8]?) {
         let clipEta8: Float = 0.00196078411
