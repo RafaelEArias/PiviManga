@@ -1,0 +1,130 @@
+{
+  "models": [
+    {
+      "name": "MangaJaNai 2x 1200p",
+      "info": "Manga en blanco y negro, para páginas de unos 1200 px de alto. Las páginas en color no se modifican. CC BY-NC 4.0, the-database.",
+      "tags": [
+        "manga",
+        "2x"
+      ],
+      "type": "multiarray",
+      "miniOS": 15,
+      "config": {
+        "inputName": "input",
+        "outputName": "output",
+        "blockSize": 256,
+        "tileOverlap": 20,
+        "scale": 2,
+        "grayscaleOnly": true
+      },
+      "file": "https://github.com/RafaelEArias/PiviManga/releases/download/models-mangajanai-v1/MangaJaNai_2x_1200p.mlpackage",
+      "size": 30869433,
+      "version": 1
+    },
+    {
+      "name": "MangaJaNai 2x 1300p",
+      "info": "Manga en blanco y negro, para páginas de unos 1300 px de alto. Las páginas en color no se modifican. CC BY-NC 4.0, the-database.",
+      "tags": [
+        "manga",
+        "2x"
+      ],
+      "type": "multiarray",
+      "miniOS": 15,
+      "config": {
+        "inputName": "input",
+        "outputName": "output",
+        "blockSize": 256,
+        "tileOverlap": 20,
+        "scale": 2,
+        "grayscaleOnly": true
+      },
+      "file": "https://github.com/RafaelEArias/PiviManga/releases/download/models-mangajanai-v1/MangaJaNai_2x_1300p.mlpackage",
+      "size": 30870501,
+      "version": 1
+    },
+    {
+      "name": "MangaJaNai 2x 1500p",
+      "info": "Manga en blanco y negro, para páginas de unos 1500 px de alto. Las páginas en color no se modifican. CC BY-NC 4.0, the-database.",
+      "tags": [
+        "manga",
+        "2x"
+      ],
+      "type": "multiarray",
+      "miniOS": 15,
+      "config": {
+        "inputName": "input",
+        "outputName": "output",
+        "blockSize": 256,
+        "tileOverlap": 20,
+        "scale": 2,
+        "grayscaleOnly": true
+      },
+      "file": "https://github.com/RafaelEArias/PiviManga/releases/download/models-mangajanai-v1/MangaJaNai_2x_1500p.mlpackage",
+      "size": 30870313,
+      "version": 1
+    },
+    {
+      "name": "MangaJaNai 2x 1600p",
+      "info": "Manga en blanco y negro, para páginas de unos 1600 px de alto. Las páginas en color no se modifican. CC BY-NC 4.0, the-database.",
+      "tags": [
+        "manga",
+        "2x"
+      ],
+      "type": "multiarray",
+      "miniOS": 15,
+      "config": {
+        "inputName": "input",
+        "outputName": "output",
+        "blockSize": 256,
+        "tileOverlap": 20,
+        "scale": 2,
+        "grayscaleOnly": true
+      },
+      "file": "https://github.com/RafaelEArias/PiviManga/releases/download/models-mangajanai-v1/MangaJaNai_2x_1600p.mlpackage",
+      "size": 30870661,
+      "version": 1
+    },
+    {
+      "name": "MangaJaNai 2x 1920p",
+      "info": "Manga en blanco y negro, para páginas de unos 1920 px de alto. Las páginas en color no se modifican. CC BY-NC 4.0, the-database.",
+      "tags": [
+        "manga",
+        "2x"
+      ],
+      "type": "multiarray",
+      "miniOS": 15,
+      "config": {
+        "inputName": "input",
+        "outputName": "output",
+        "blockSize": 256,
+        "tileOverlap": 20,
+        "scale": 2,
+        "grayscaleOnly": true
+      },
+      "file": "https://github.com/RafaelEArias/PiviManga/releases/download/models-mangajanai-v1/MangaJaNai_2x_1920p.mlpackage",
+      "size": 30872827,
+      "version": 1
+    },
+    {
+      "name": "MangaJaNai 2x 2048p",
+      "info": "Manga en blanco y negro, para páginas de unos 2048 px de alto. Las páginas en color no se modifican. CC BY-NC 4.0, the-database.",
+      "tags": [
+        "manga",
+        "2x"
+      ],
+      "type": "multiarray",
+      "miniOS": 15,
+      "config": {
+        "inputName": "input",
+        "outputName": "output",
+        "blockSize": 256,
+        "tileOverlap": 20,
+        "scale": 2,
+        "grayscaleOnly": true
+      },
+      "file": "https://github.com/RafaelEArias/PiviManga/releases/download/models-mangajanai-v1/MangaJaNai_2x_2048p.mlpackage",
+      "size": 30874958,
+      "version": 1
+    }
+  ]
+}
